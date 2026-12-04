@@ -6,3 +6,6 @@ node_modules/
 *.gform
 *.zip
 **/.claude/settings.local.json
+
+# Arduino build output
+build/

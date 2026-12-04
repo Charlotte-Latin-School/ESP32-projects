@@ -1,9 +1,0 @@
-{
-  "additionalFiles": "",
-  "compiler.optimization_flags": "-Os",
-  "customBuildProperties": "",
-  "fqbn": "esp32:esp32:XIAO_ESP32C6",
-  "hardwareFolders": "/Users/tom.dubick/Library/Arduino15/packages/esp32/hardware/esp32/3.3.6,/Users/tom.dubick/Library/Arduino15/packages/esp32/hardware/esp32/3.3.6",
-  "otherLibrariesFolders": "/Users/tom.dubick/Documents/Arduino/libraries",
-  "sketchLocation": "/Users/tom.dubick/Documents/GitHub/esp32-projects/Learning-Module-Boards-Orginal/Modules/MultiplexerBoard/Code/MuxPiano"
-}
