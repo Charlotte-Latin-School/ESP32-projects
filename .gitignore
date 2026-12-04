@@ -5,4 +5,4 @@ node_modules/
 *.gslides
 *.gform
 *.zip
-.claude/settings.local.json
+**/.claude/settings.local.json
