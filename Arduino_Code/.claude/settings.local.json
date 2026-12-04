@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(arduino-cli config:*)",
+      "Bash(python3:*)",
+      "Bash(/opt/homebrew/bin/arduino-cli compile:*)",
+      "Bash(# Build a concise list of the most important SDK include directories # The prefix is: /Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/include/ PREFIX=\"\"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/include\"\" # Check which directories contain the critical headers for basic Arduino echo \"\"=== freertos \\(for delay, etc\\) ===\"\" ls \"\"$PREFIX/freertos/FreeRTOS-Kernel/include/\"\")",
+      "Bash(# Copy compile_commands.json to template and update the .ino reference\nPREFIX=\"\"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/include\"\"\nTEMPLATE=\"\"/Users/tomdubick/Documents/esp32-projects/arduino-sketch-template\"\"\n\npython3 << 'PYEOF'\nimport re, json\n\nprefix = \"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/include\"\nproject = \"/Users/tomdubick/Documents/esp32-projects/arduino-sketch-template\"\n\nwith open\\(\"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/flags/includes\"\\) as f:\n    inc_content = f.read\\(\\)\nwith open\\(\"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/flags/defines\"\\) as f:\n    def_content = f.read\\(\\)\n\niwpb_paths = re.findall\\(r'-iwithprefixbefore\\\\s+\\(\\\\S+\\)', inc_content\\)\ninclude_flags = ' '.join\\(f'-I{prefix}/{p}' for p in iwpb_paths\\)\n\nother_includes = \\(\n    f'-I{project} '\n    f'-I/Users/tomdubick/Library/Arduino15/packages/esp32/hardware/esp32/3.3.6/cores/esp32 '\n    f'-I/Users/tomdubick/Library/Arduino15/packages/esp32/hardware/esp32/3.3.6/variants/XIAO_ESP32C6 '\n    f'-I/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp32c6-libs/3.3.6/qio_qspi/include'\n\\)\n\ndefines = def_content.strip\\(\\)\nextra_defines = '-DF_CPU=160000000L -DARDUINO=10607 -DARDUINO_XIAO_ESP32C6 -DARDUINO_ARCH_ESP32 -DARDUINO_BOARD=\"XIAO_ESP32C6\" -DARDUINO_VARIANT=\"XIAO_ESP32C6\" -DESP32=ESP32 -DCORE_DEBUG_LEVEL=0 -DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1'\n\ncompiler = \"/Users/tomdubick/Library/Arduino15/packages/esp32/tools/esp-rv32/2511/bin/riscv32-esp-elf-g++\"\n\ncommand = f'{compiler} -c -std=gnu++2b {extra_defines} {defines} {other_includes} {include_flags} {project}/arduino-sketch-template.ino'\n\ncompile_commands = [{\n    \"directory\": project,\n    \"command\": command,\n    \"file\": f\"{project}/arduino-sketch-template.ino\"\n}]\n\nwith open\\(f\"{project}/compile_commands.json\", \"w\"\\) as f:\n    json.dump\\(compile_commands, f, indent=2\\)\n\nprint\\(\"Written to: \" + f\"{project}/compile_commands.json\"\\)\nPYEOF)",
+      "Bash(# Check if VS Code C/C++ extension log exists ls -la /Users/tomdubick/Library/Application\\\\ Support/Code/logs/)",
+      "Bash(# Check the C/C++ extension cpptools log for relevant errors find \"\"/Users/tomdubick/Library/Application Support/Code/logs\"\" -path \"\"*/cpptools*\"\" -name \"\"*.log\"\")",
+      "Bash(# Let me look at the C/C++ extension''s own log directory find \"\"/Users/tomdubick/Library/Application Support/Code\"\" -name \"\"cpptools\"\" -type d)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:code.visualstudio.com)",
+      "WebFetch(domain:docs.espressif.com)",
+      "WebFetch(domain:gist.github.com)",
+      "Bash(echo:*)",
+      "Bash(# Check for the C/C++ extension''s IntelliSense cache find /Users/tomdubick/Library/Application\\\\ Support/Code/User/workspaceStorage -name \"\"browse.vc.db*\"\" -o -name \"\"*.ipch\"\")",
+      "Bash(/opt/homebrew/bin/arduino-cli board list:*)",
+      "Bash(# Test: Can we use a shell command to auto-detect the ESP32 port? # This grabs the first port where an esp32 board is detected /opt/homebrew/bin/arduino-cli board list --format json)",
+      "Bash(# Simpler approach: use arduino-cli board list with grep /opt/homebrew/bin/arduino-cli board list)",
+      "Bash(pip3 install:*)",
+      "mcp__filesystem__directory_tree",
+      "mcp__filesystem__read_multiple_files"
+    ]
+  }
+}

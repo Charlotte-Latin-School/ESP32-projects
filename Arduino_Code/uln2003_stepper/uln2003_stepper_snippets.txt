@@ -1,0 +1,52 @@
+// ============================================================
+// SNIPPETS FROM THE DECK - NOT A COMPLETE, RUNNABLE SKETCH
+// Source: "XIAO ESP32C6 - Stepper Motor Control ULN2003" slides
+// Copied exactly as shown on the slides. There is no setup() or
+// loop(), and applyStep() and setCoils() are not defined on the
+// slides, so this file will not compile on its own.
+// ============================================================
+
+
+// ---- Slide: Pins and Speed in Code ----
+// Pins and settings
+
+const int IN1 = D0;  // LED A
+const int IN2 = D1;  // LED B
+const int IN3 = D2;  // LED C
+const int IN4 = D3;  // LED D
+
+const int STEPS_PER_REV = 2048;
+const int STEP_MS       = 3;
+
+
+// ---- Slide: The Step Sequence in Code ----
+// STEP_SEQ
+
+// IN1, IN2, IN3, IN4
+const bool STEP_SEQ[4][4] = {
+  { 1, 1, 0, 0 },
+  { 0, 1, 1, 0 },
+  { 0, 0, 1, 1 },
+  { 1, 0, 0, 1 }
+};
+
+stepIndex = (stepIndex + 1) & 3;
+applyStep(stepIndex);
+
+
+// ---- Slide: Direction, Hold and Release ----
+
+// Forward. One step to the next row.
+stepIndex = (stepIndex + 1) & 3;
+applyStep(stepIndex);
+
+// Reverse. Adding 3 moves back one row.
+stepIndex = (stepIndex + 3) & 3;
+applyStep(stepIndex);
+
+// Hold. The last row stays on.
+applyStep(stepIndex);
+delay(1000);
+
+// Release. All LEDs off, no heat.
+setCoils(0, 0, 0, 0);

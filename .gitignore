@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.gdoc
+*.gsheet
+*.gslides
+*.gform
+*.zip
+.claude/settings.local.json
