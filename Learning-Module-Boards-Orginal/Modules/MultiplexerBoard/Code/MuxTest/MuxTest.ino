@@ -28,9 +28,10 @@ void setup() {
 
 void loop() {
   for (uint8_t ch = 0; ch < 8; ch++) {
-    digitalWrite(S0_PIN, ch & 0x01);
-    digitalWrite(S1_PIN, (ch >> 1) & 0x01);
-    digitalWrite(S2_PIN, (ch >> 2) & 0x01);
+    // The channel number is stored in binary.
+    digitalWrite(S0_PIN, bitRead(ch, 0));  // S0 gets bit 0 of ch
+    digitalWrite(S1_PIN, bitRead(ch, 1));  // S1 gets bit 1 of ch
+    digitalWrite(S2_PIN, bitRead(ch, 2));  // S2 gets bit 2 of ch
     delayMicroseconds(5);
     Serial.print("CH");
     Serial.print(ch);

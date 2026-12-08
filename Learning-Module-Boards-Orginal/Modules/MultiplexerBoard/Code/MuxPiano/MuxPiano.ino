@@ -63,9 +63,10 @@ bool keyDown[NUM_KEYS];
 
 // Put a channel number (0-7) on the select lines S2 S1 S0.
 void selectChannel(int ch) {
-  digitalWrite(S0_PIN, ch & 0x01);
-  digitalWrite(S1_PIN, (ch >> 1) & 0x01);
-  digitalWrite(S2_PIN, (ch >> 2) & 0x01);
+  // The channel number is stored in binary.
+  digitalWrite(S0_PIN, bitRead(ch, 0));  // S0 gets bit 0 of ch
+  digitalWrite(S1_PIN, bitRead(ch, 1));  // S1 gets bit 1 of ch
+  digitalWrite(S2_PIN, bitRead(ch, 2));  // S2 gets bit 2 of ch
   delayMicroseconds(5);  // give the 74HC151 time to switch
 }
 

@@ -299,9 +299,9 @@ const HDR = (t) => ({ text: t, options: { bold: true, color: S.background1, fill
   const s = content("The code that runs the mux");
   const code = [
     "void selectChannel(int ch) {",
-    "  digitalWrite(S0_PIN, ch & 0x01);",
-    "  digitalWrite(S1_PIN, (ch >> 1) & 0x01);",
-    "  digitalWrite(S2_PIN, (ch >> 2) & 0x01);",
+    "  digitalWrite(S0_PIN, bitRead(ch, 0));",
+    "  digitalWrite(S1_PIN, bitRead(ch, 1));",
+    "  digitalWrite(S2_PIN, bitRead(ch, 2));",
     "  delayMicroseconds(5);",
     "}",
     "",
@@ -313,10 +313,9 @@ const HDR = (t) => ({ text: t, options: { bold: true, color: S.background1, fill
   box(s, { x: 0.5, y: 1.2, w: 5.4, h: 3.6, fill: { color: S.text1 } });
   tx(s, code, { x: 0.7, y: 1.2, w: 5.1, h: 3.6, fontFace: "Courier New", fontSize: 12, color: "FFE3A3", valign: "middle" });
   tx(s, [
-    { text: "ch & 0x01 ", options: { bold: true, fontFace: "Courier New" } },
-    { text: "keeps only bit 0 of the channel number. That bit goes to S0.", options: { breakLine: true } },
-    { text: ">> 1 and >> 2 ", options: { bold: true, fontFace: "Courier New" } },
-    { text: "shift the number so bits 1 and 2 go to S1 and S2.", options: { breakLine: true } },
+    { text: "The channel number is stored in binary.", options: { breakLine: true } },
+    { text: "bitRead(ch, 0) ", options: { bold: true, fontFace: "Courier New" } },
+    { text: "reads bit 0 of ch. S0 gets bit 0, S1 gets bit 1, S2 gets bit 2.", options: { breakLine: true } },
     { text: "The for loop ", options: { bold: true } },
     { text: "is the scan: it picks each channel and reads OUT." },
   ], { x: 6.2, y: 1.25, w: 3.3, h: 3.5, fontSize: 14, paraSpaceAfter: 10 });
@@ -326,6 +325,7 @@ const HDR = (t) => ({ text: t, options: { bold: true, color: S.background1, fill
 {
   const s = content("If something doesn't work");
   const t = [
+    ["All keys light up, then slowly fade", "The 10k pull-downs' ground rail isn't connected to XIAO GND"],
     ["A channel flickers when not pressed", "Missing or loose 10k pull-down on that input"],
     ["A button never reads HIGH", "Check the button goes to 3V3 and to the right input"],
     ["The wrong key responds", "S0, S1, S2 wires swapped"],
@@ -333,8 +333,8 @@ const HDR = (t) => ({ text: t, options: { bold: true, color: S.background1, fill
     ["Strip stays dark", "DIN on D7? 5V and GND connected? Brightness slider up?"],
   ];
   const rows = [[HDR("Problem"), HDR("Check")]].concat(t.map(([a, b]) => [{ text: a, options: { bold: true } }, { text: b }]));
-  s.addTable(rows, { x: 0.5, y: 1.2, w: 9, colW: [3.8, 5.2], rowH: 0.55, fontSize: 14, fontFace: "Calibri", color: S.text1, align: "left", valign: "middle", border: { type: "solid", pt: 0.5, color: "D6D4E3" } });
-  tx(s, "Use MuxTest to see exactly which channels read HIGH.", { x: 0.5, y: 4.65, w: 9, h: 0.35, fontSize: 14, italic: true, color: S.text2 });
+  s.addTable(rows, { x: 0.5, y: 1.2, w: 9, colW: [3.8, 5.2], rowH: 0.47, fontSize: 14, fontFace: "Calibri", color: S.text1, align: "left", valign: "middle", border: { type: "solid", pt: 0.5, color: "D6D4E3" } });
+  tx(s, "Use MuxTest to see exactly which channels read HIGH.", { x: 0.5, y: 4.75, w: 9, h: 0.35, fontSize: 14, italic: true, color: S.text2 });
 }
 
 // ---------- 14. Challenges ----------
